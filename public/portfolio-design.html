@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>邱绮婷 · Portfolio | BA @ ECNU · Growth Hacker</title>
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --violet: #7c3aed;
+    --violet-light: #ede9fe;
+    --pink: #ec4899;
+    --pink-light: #fce7f3;
+    --blue: #3b82f6;
+    --blue-light: #dbeafe;
+    --orange: #f97316;
+    --orange-light: #fff7ed;
+    --green: #10b981;
+    --green-light: #d1fae5;
+    --red: #ef4444;
+    --red-light: #fee2e2;
+    --slate: #475569;
+    --gray: #6b7280;
+    --bg: #ffffff;
+    --fg: #111827;
+    --muted: #6b7280;
+    --border: rgba(0,0,0,0.08);
+    --card: #ffffff;
+    --accent: #f3f4f6;
+    --radius: 1rem;
+    --radius-sm: 0.5rem;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.06);
+    --shadow-lg: 0 4px 24px rgba(0,0,0,.1);
+  }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ── Layout helpers ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+  .section { padding: 5rem 0; }
+  .section--alt { background: #f9fafb; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .35rem 1rem; border: 1px solid var(--border);
+    border-radius: 999px; font-size: .75rem; color: var(--muted);
+    background: var(--bg); margin-bottom: 1rem;
+  }
+  .section-title { font-size: 1.75rem; font-weight: 600; margin-bottom: .5rem; }
+  .section-subtitle { font-size: .9rem; color: var(--muted); }
+  .text-center { text-align: center; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .flex { display: flex; }
+  .flex-center { display: flex; align-items: center; justify-content: center; }
+  .gap-2 { gap: .5rem; }
+  .gap-3 { gap: .75rem; }
+  .gap-4 { gap: 1rem; }
+  .flex-wrap { flex-wrap: wrap; }
+  .items-center { align-items: center; }
+
+  /* ── Typography ── */
+  h1 { font-size: 2.25rem; font-weight: 700; }
+  h2 { font-size: 1.75rem; font-weight: 600; }
+  h3 { font-size: 1.125rem; font-weight: 600; }
+  h4 { font-size: 1rem; font-weight: 600; }
+  p { font-size: .9375rem; }
+  .text-sm { font-size: .875rem; }
+  .text-xs { font-size: .75rem; }
+  .text-muted { color: var(--muted); }
+  .text-gradient {
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .card-pad { padding: 1.5rem; }
+  .card-lg { padding: 2rem; }
+
+  /* ── Badges / Tags ── */
+  .tag {
+    display: inline-flex; align-items: center; gap: .3rem;
+    padding: .2rem .75rem; border-radius: 999px;
+    font-size: .75rem; font-weight: 500;
+    background: var(--accent); color: var(--fg);
+  }
+  .tag--violet { background: var(--violet-light); color: var(--violet); }
+  .tag--pink { background: var(--pink-light); color: var(--pink); }
+  .tag--blue { background: var(--blue-light); color: var(--blue); }
+  .tag--orange { background: var(--orange-light); color: var(--orange); }
+  .tag--green { background: var(--green-light); color: var(--green); }
+  .tag--red { background: var(--red-light); color: var(--red); }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .6rem 1.4rem; border-radius: .75rem;
+    font-size: .875rem; font-weight: 500;
+    border: none; cursor: pointer; transition: opacity .15s;
+  }
+  .btn:hover { opacity: .9; }
+  .btn--primary {
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #fff;
+  }
+  .btn--secondary {
+    background: var(--accent); color: var(--fg);
+    border: 1px solid var(--border);
+  }
+  .btn--red {
+    background: linear-gradient(135deg, #ef4444, #ec4899);
+    color: #fff;
+  }
+
+  /* ── Gradient icons ── */
+  .icon-circle {
+    width: 2.5rem; height: 2.5rem; border-radius: .75rem;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1.1rem; font-weight: 700; flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  .grad-violet { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+  .grad-pink { background: linear-gradient(135deg, #ec4899, #db2777); }
+  .grad-blue { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+  .grad-yellow { background: linear-gradient(135deg, #f59e0b, #f97316); }
+  .grad-slate { background: linear-gradient(135deg, #475569, #1e293b); }
+  .grad-green { background: linear-gradient(135deg, #10b981, #059669); }
+  .grad-orange { background: linear-gradient(135deg, #f97316, #ef4444); }
+  .grad-violet-pink { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+
+  /* ── Progress bar ── */
+  .progress-wrap {
+    width: 100%; height: .375rem;
+    background: #e5e7eb; border-radius: 999px; overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
+    border-radius: 999px;
+    transition: width 1s ease;
+  }
+
+  /* ── ─────────────────────────── ── */
+  /* ── HEADER                      ── */
+  /* ── ─────────────────────────── ── */
+  #header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow .2s;
+  }
+  #header .inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 4rem;
+  }
+  .logo {
+    display: flex; align-items: center; gap: .75rem; cursor: pointer;
+    font-size: .875rem; font-weight: 500;
+  }
+  .logo .avatar {
+    width: 2.25rem; height: 2.25rem; border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: .95rem; font-weight: 700;
+  }
+  .nav { display: flex; gap: 2rem; }
+  .nav a {
+    font-size: .875rem; color: var(--muted);
+    transition: color .15s; cursor: pointer;
+  }
+  .nav a:hover { color: var(--fg); }
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--fg); border-radius: 1px; }
+
+  /* ── ─────────────────────────── ── */
+  /* ── HERO                         ── */
+  /* ── ─────────────────────────── ── */
+  #about { padding-top: 7rem; padding-bottom: 4rem; }
+  .hero-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 1.5rem; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: .3rem;
+    padding: .35rem .9rem; background: #f3f4f6; border-radius: 999px; font-size: .8rem;
+  }
+  .hero-tag .dot { width: 6px; height: 6px; background: var(--violet); border-radius: 50%; }
+  .hero-name { margin-bottom: .75rem; }
+  .hero-bio {
+    max-width: 600px; margin: 0 auto 1.5rem;
+    font-size: .9375rem; color: var(--muted); line-height: 1.7;
+  }
+  .hero-bio strong { color: var(--fg); }
+  .hero-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin-bottom: 3rem; }
+  .hero-info-item { display: flex; align-items: center; gap: .4rem; font-size: .8rem; color: var(--muted); }
+  .hero-info-item .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-pink { background: #ec4899; }
+  .dot-violet { background: #7c3aed; }
+  .dot-blue { background: #3b82f6; }
+
+  /* AI Matcher */
+  .matcher-wrap { max-width: 680px; margin: 0 auto; }
+  .matcher-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+  .matcher-header h2 { font-size: 1.25rem; margin-bottom: .1rem; }
+  .matcher-header p { font-size: .75rem; color: var(--muted); }
+  textarea {
+    width: 100%; height: 120px; padding: .85rem 1rem;
+    border: 1px solid var(--border); border-radius: .75rem;
+    background: #f9fafb; resize: none; font-size: .875rem;
+    font-family: inherit; outline: none; transition: border-color .15s;
+    margin-bottom: 1rem;
+  }
+  textarea:focus { border-color: #7c3aed; }
+  .match-result { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .match-item { padding: 1rem; background: var(--accent); border-radius: .75rem; margin-bottom: .75rem; }
+  .match-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
+  .match-item-score {
+    padding: .15rem .65rem; border-radius: 999px;
+    font-size: .75rem; color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+  }
+  .match-item p { font-size: .8rem; color: var(--muted); margin-top: .4rem; }
+
+  /* ── EXPERIENCE ── */
+  .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 1.5rem; }
+  .exp-card {
+    background: var(--card); border: 2px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    cursor: pointer; text-align: left;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .exp-card:hover, .exp-card.active {
+    border-color: transparent;
+    box-shadow: 0 0 0 2px rgba(124,58,237,.3), var(--shadow-lg);
+  }
+  .exp-logo {
+    width: 3.5rem; height: 3.5rem; border-radius: .875rem;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1.3rem; font-weight: 700;
+    margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  .exp-period { display: flex; align-items: center; gap: .4rem; font-size: .75rem; color: var(--muted); margin: .5rem 0 .75rem; }
+  .exp-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .exp-chip {
+    padding: .15rem .6rem; border-radius: .375rem;
+    font-size: .75rem; font-weight: 500;
+  }
+  .chip-blue { background: #dbeafe; color: #1d4ed8; }
+  .chip-yellow { background: #fef3c7; color: #b45309; }
+  .chip-slate { background: #f1f5f9; color: #475569; }
+  .exp-detail { display: none; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+  .exp-detail.show { display: block; }
+  .exp-detail-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .exp-detail-head { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .detail-section-title { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; font-size: 1rem; font-weight: 600; }
+  .resp-item { padding-left: .75rem; border-left: 2px solid #ddd6fe; margin-bottom: 1rem; }
+  .resp-item strong { display: block; font-size: .875rem; margin-bottom: .2rem; }
+  .resp-item p { font-size: .8125rem; color: var(--muted); line-height: 1.6; }
+  .impact-item { display: flex; align-items: flex-start; gap: .75rem; padding: .75rem; border-radius: .75rem; margin-bottom: .75rem; }
+  .impact-metric { font-size: 1.1rem; font-weight: 700; white-space: nowrap; }
+  .impact-desc { font-size: .8125rem; color: var(--muted); }
+
+  /* ── SKILLS ── */
+  .tab-row { display: flex; justify-content: center; gap: .75rem; margin-bottom: 3rem; }
+  .tab-btn {
+    padding: .5rem 1.25rem; border-radius: .75rem;
+    font-size: .875rem; cursor: pointer; border: 1px solid var(--border);
+    background: var(--bg); transition: all .15s;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #fff; border-color: transparent;
+    box-shadow: 0 2px 12px rgba(124,58,237,.25);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .role-tags { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+  .role-tag { padding: .35rem .9rem; border-radius: 999px; font-size: .8125rem; font-weight: 500; }
+  .core-box { padding: 1rem 1.25rem; background: var(--accent); border-radius: .75rem; margin-bottom: .75rem; }
+  .core-box h4 { font-size: .9375rem; margin-bottom: .25rem; }
+  .core-box p { font-size: .8125rem; color: var(--muted); line-height: 1.6; }
+
+  /* Radar SVG */
+  .radar-wrap { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+  .radar-wrap h3 { text-align: center; margin-bottom: 1.5rem; }
+
+  /* Skill cards */
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; transition: transform .2s, box-shadow .2s; }
+  .skill-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .skill-level { display: inline-block; padding: .15rem .6rem; background: var(--accent); border-radius: 999px; font-size: .7rem; margin: .35rem 0 .6rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+  .skill-tag { padding: .15rem .5rem; background: var(--accent); border-radius: .375rem; font-size: .7rem; color: var(--muted); }
+
+  /* ── LEARNING ── */
+  .learn-tabs { display: flex; justify-content: center; gap: .75rem; margin-bottom: 3rem; }
+  .learn-tab {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .6rem 1.25rem; border-radius: .75rem;
+    font-size: .875rem; cursor: pointer; border: 1px solid var(--border);
+    background: var(--bg); transition: all .15s;
+  }
+  .learn-tab.active-ai { background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff; border-color: transparent; }
+  .learn-tab.active-xhs { background: linear-gradient(135deg, #ef4444, #ec4899); color: #fff; border-color: transparent; }
+  .learn-intro {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.25rem 1.5rem; background: linear-gradient(135deg, #ede9fe, #eef2ff);
+    border: 1px solid #ddd6fe; border-radius: var(--radius); margin-bottom: 2rem;
+  }
+  .learn-intro p { font-size: .875rem; color: var(--muted); line-height: 1.7; }
+  .proj-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform .2s, box-shadow .2s; }
+  .proj-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .proj-card.highlight { border-color: #c4b5fd; box-shadow: 0 0 0 1px #ddd6fe; }
+  .proj-img-wrap { position: relative; height: 160px; overflow: hidden; }
+  .proj-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .proj-card:hover .proj-img-wrap img { transform: scale(1.05); }
+  .proj-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.3), transparent); }
+  .proj-icon { position: absolute; top: .75rem; left: .75rem; width: 2rem; height: 2rem; border-radius: .5rem; display: flex; align-items: center; justify-content: center; color: #fff; font-size: .875rem; }
+  .proj-badge { position: absolute; top: .75rem; right: .75rem; padding: .15rem .6rem; background: #7c3aed; color: #fff; border-radius: 999px; font-size: .7rem; }
+  .proj-body { padding: 1.25rem; }
+  .proj-body h4 { margin-bottom: .5rem; }
+  .proj-body p { font-size: .8125rem; color: var(--muted); line-height: 1.6; margin-bottom: .75rem; }
+  .proj-link { display: inline-flex; align-items: center; gap: .3rem; font-size: .8125rem; color: var(--violet); }
+  .proj-link:hover { text-decoration: underline; }
+
+  /* Academic */
+  .academic-card { margin-top: 2rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+  .academic-head { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
+  .academic-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 1.25rem 0; }
+  .academic-stat { padding: .75rem; background: #fff7ed; border-radius: .75rem; text-align: center; }
+  .academic-stat .val { font-size: .875rem; color: var(--orange); font-weight: 600; }
+  .academic-stat .lab { font-size: .75rem; color: var(--muted); margin-top: .15rem; }
+
+  /* XHS */
+  .xhs-layout { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; }
+  .xhs-profile { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; position: sticky; top: 5.5rem; }
+  .xhs-cover { height: 80px; background: linear-gradient(135deg, #f97316, #ec4899, #ef4444); }
+  .xhs-body { padding: 0 1.5rem 1.5rem; }
+  .xhs-avatar-wrap { margin-top: -2.5rem; margin-bottom: .75rem; }
+  .xhs-avatar {
+    width: 3.5rem; height: 3.5rem; border-radius: 50%;
+    background: linear-gradient(135deg, #ef4444, #ec4899);
+    border: 3px solid #fff; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1.2rem; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  .xhs-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .75rem 0 1rem; }
+  .xhs-stat { text-align: center; padding: .5rem; background: #fff1f2; border-radius: .625rem; }
+  .xhs-stat .val { font-size: .75rem; color: var(--red); font-weight: 600; }
+  .xhs-stat .lab { font-size: .7rem; color: var(--muted); }
+  .xhs-topics { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+  .xhs-topic { display: flex; align-items: center; gap: .3rem; padding: .25rem .75rem; background: #fff1f2; color: #ef4444; border-radius: 999px; font-size: .75rem; }
+  .xhs-tip { padding: .75rem 1rem; background: var(--accent); border-radius: .75rem; font-size: .8rem; color: var(--muted); line-height: 1.6; }
+  .xhs-posts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .post-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform .2s, box-shadow .2s; cursor: pointer; }
+  .post-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .post-img { position: relative; height: 140px; overflow: hidden; }
+  .post-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .post-card:hover .post-img img { transform: scale(1.05); }
+  .post-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.4), transparent); }
+  .post-tag-badge { position: absolute; top: .5rem; left: .5rem; padding: .15rem .6rem; border-radius: 999px; font-size: .7rem; font-weight: 500; }
+  .post-body { padding: .875rem 1rem; }
+  .post-body p { font-size: .8125rem; line-height: 1.5; margin-bottom: .75rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .post-footer { display: flex; align-items: center; justify-content: space-between; font-size: .75rem; color: var(--muted); }
+  .post-likes { display: flex; align-items: center; gap: .3rem; }
+  .heart { color: #ef4444; }
+  .xhs-cta {
+    margin-top: 1.25rem; display: flex; align-items: center; gap: 1rem;
+    padding: 1.25rem 1.5rem; background: linear-gradient(135deg, #fff1f2, #fce7f3);
+    border: 1px solid #fecaca; border-radius: var(--radius);
+  }
+  .xhs-cta-icon { width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: linear-gradient(135deg, #ef4444, #ec4899); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .xhs-cta h4 { font-size: .9375rem; margin-bottom: .15rem; }
+  .xhs-cta p { font-size: .8rem; color: var(--muted); }
+  .xhs-cta p span { color: var(--red); font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2.5rem 1.5rem; border-top: 1px solid var(--border);
+    text-align: center; font-size: .875rem; color: var(--muted);
+  }
+  footer p:last-child { font-size: .75rem; margin-top: .25rem; }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .exp-grid { grid-template-columns: 1fr; }
+    .exp-detail-inner { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .xhs-layout { grid-template-columns: 1fr; }
+    .xhs-profile { position: static; }
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 1.75rem; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .xhs-posts-grid { grid-template-columns: 1fr; }
+    .academic-stats { grid-template-columns: 1fr; }
+    .nav { display: none; }
+    .hamburger { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ──────────────── HEADER ──────────────── -->
+<header id="header">
+  <div class="inner">
+    <div class="logo" onclick="scrollTo('about')">
+      <div class="avatar">绮</div>
+      <span>QQT · Portfolio</span>
+    </div>
+    <nav class="nav">
+      <a onclick="scrollTo('about')">关于我</a>
+      <a onclick="scrollTo('experience')">工作经历</a>
+      <a onclick="scrollTo('skills')">技能箱</a>
+      <a onclick="scrollTo('learning')">学习与探索</a>
+    </nav>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div id="mobile-nav" style="display:none; padding: 1rem 1.5rem; border-top: 1px solid var(--border); background: rgba(255,255,255,.96);">
+    <div style="display:flex;flex-direction:column;gap:.5rem;">
+      <a onclick="scrollTo('about');toggleMenu()" style="padding:.6rem .75rem;border-radius:.5rem;cursor:pointer;font-size:.875rem;color:var(--muted);display:block;">关于我</a>
+      <a onclick="scrollTo('experience');toggleMenu()" style="padding:.6rem .75rem;border-radius:.5rem;cursor:pointer;font-size:.875rem;color:var(--muted);display:block;">工作经历</a>
+      <a onclick="scrollTo('skills');toggleMenu()" style="padding:.6rem .75rem;border-radius:.5rem;cursor:pointer;font-size:.875rem;color:var(--muted);display:block;">技能箱</a>
+      <a onclick="scrollTo('learning');toggleMenu()" style="padding:.6rem .75rem;border-radius:.5rem;cursor:pointer;font-size:.875rem;color:var(--muted);display:block;">学习与探索</a>
+    </div>
+  </div>
+</header>
+
+<!-- ──────────────── HERO ──────────────── -->
+<section id="about" class="section container text-center">
+  <div class="hero-tags">
+    <span class="hero-tag"><span class="dot"></span>BA @ ECNU</span>
+    <span class="hero-tag"><span class="dot" style="background:#ec4899"></span>Growth Hacker</span>
+    <span class="hero-tag"><span class="dot" style="background:#3b82f6"></span>数据驱动</span>
+    <span class="hero-tag"><span class="dot" style="background:#f97316"></span>互联网运营</span>
+  </div>
+
+  <h1 class="hero-name">
+    Hi, 我是 <span class="text-gradient">邱绮婷</span>
+  </h1>
+
+  <p class="hero-bio">
+    华东师范大学商业分析硕士，曾实习于哈啰、美团、得物，
+    专注<strong>用户增长与数据驱动决策</strong>。
+    热衷于将 AI 工具融入日常工作，打造数据 × 运营 × 产品的复合能力。
+  </p>
+
+  <div class="hero-info">
+    <div class="hero-info-item"><span class="dot dot-pink" style="width:8px;height:8px;border-radius:50%;"></span>上海</div>
+    <div class="hero-info-item"><span class="dot dot-violet" style="width:8px;height:8px;border-radius:50%;"></span>华东师范大学 · 商业分析硕士（2026.06 毕业）</div>
+    <div class="hero-info-item"><span class="dot dot-blue" style="width:8px;height:8px;border-radius:50%;"></span>哈啰 / 美团 / 得物</div>
+  </div>
+
+  <!-- AI Matcher -->
+  <div class="card card-lg matcher-wrap" style="text-align:left;">
+    <div class="matcher-header">
+      <div class="icon-circle grad-violet-pink" style="width:2.75rem;height:2.75rem;border-radius:.875rem;">📊</div>
+      <div>
+        <h2 style="font-size:1.25rem;">AI 岗位匹配器</h2>
+        <p class="text-xs text-muted">粘贴 JD，即刻生成能力匹配度分析</p>
+      </div>
+    </div>
+    <textarea id="jd-input" placeholder="请粘贴您想匹配的职位描述（JD）..."></textarea>
+    <button class="btn btn--primary" onclick="runMatch()">
+      ✦ 开始匹配
+    </button>
+    <div id="match-result" class="match-result" style="display:none;">
+      <h3 style="margin-bottom:1rem;">能力匹配度分析</h3>
+      <div id="match-items"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────── EXPERIENCE ──────────────── -->
+<section id="experience" class="section section--alt">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <div class="section-label">🏢 Professional Journey</div>
+      <h2 class="section-title">工作经历</h2>
+      <p class="section-subtitle">三段互联网大厂实习，用数据驱动增长落地</p>
+    </div>
+
+    <div class="exp-grid">
+      <!-- 哈啰 -->
+      <div class="exp-card" id="card-hellobike" onclick="toggleExp('hellobike')">
+        <div class="exp-logo" style="background:linear-gradient(135deg,#3b82f6,#6366f1);">哈</div>
+        <h3>哈啰</h3>
+        <p class="text-sm text-muted">用增商业分析实习生 · 顺风车</p>
+        <div class="exp-period">📅 2025.09 – 2026.01</div>
+        <div class="exp-chips">
+          <span class="exp-chip chip-blue">+38% 完单量</span>
+          <span class="exp-chip chip-blue">+5% 接完率</span>
+        </div>
+        <div style="margin-top:.75rem;font-size:.8rem;color:#7c3aed;">展开详情 ▾</div>
+      </div>
+
+      <!-- 美团 -->
+      <div class="exp-card" id="card-meituan" onclick="toggleExp('meituan')">
+        <div class="exp-logo" style="background:linear-gradient(135deg,#f59e0b,#f97316);">美</div>
+        <h3>美团</h3>
+        <p class="text-sm text-muted">用增渠道运营实习生 · 休丽业务</p>
+        <div class="exp-period">📅 2025.03 – 2025.07</div>
+        <div class="exp-chips">
+          <span class="exp-chip chip-yellow">GMV 达成 100%</span>
+          <span class="exp-chip chip-yellow">+200pp 日均订单</span>
+        </div>
+        <div style="margin-top:.75rem;font-size:.8rem;color:#7c3aed;">展开详情 ▾</div>
+      </div>
+
+      <!-- 得物 -->
+      <div class="exp-card" id="card-dewu" onclick="toggleExp('dewu')">
+        <div class="exp-logo" style="background:linear-gradient(135deg,#475569,#1e293b);">得</div>
+        <h3>得物</h3>
+        <p class="text-sm text-muted">策略运营实习生 · 费率/补贴</p>
+        <div class="exp-period">📅 2024.10 – 2025.01</div>
+        <div class="exp-chips">
+          <span class="exp-chip chip-slate">+50% 运营提效</span>
+          <span class="exp-chip chip-slate">100+ 商家调研</span>
+        </div>
+        <div style="margin-top:.75rem;font-size:.8rem;color:#7c3aed;">展开详情 ▾</div>
+      </div>
+    </div>
+
+    <!-- Details -->
+    <div id="detail-hellobike" class="exp-detail">
+      <div class="exp-detail-head">
+        <div class="exp-logo" style="background:linear-gradient(135deg,#3b82f6,#6366f1);width:2.5rem;height:2.5rem;border-radius:.75rem;font-size:1rem;">哈</div>
+        <div>
+          <h3>哈啰 · 用增商业分析实习生</h3>
+          <p class="text-xs text-muted">顺风车业务 | 2025.09 – 2026.01</p>
+        </div>
+      </div>
+      <div class="exp-detail-inner">
+        <div>
+          <div class="detail-section-title">🎯 职责 Responsibility</div>
+          <div class="resp-item"><strong>学生特权</strong><p>负责学生特权 AB 实验方案与指标体系设计，搭建全链路转化漏斗监控看板，完成分群分端与补贴区间异质性分析，识别高响应人群及最优补贴区间，支撑策略推全与精细化投放</p></div>
+          <div class="resp-item"><strong>场站分析</strong><p>围绕火箭班低接完率问题开展多维归因，结合用户调研与取消用户画像定位夜间价格冲突，对标竞品定价与承接机制，协同产运提出新增品类与调价组合方案</p></div>
+          <div class="resp-item"><strong>携宠出行</strong><p>拆解携宠订单结构与价敏，构建司乘画像，识别拒单与取消主因，提出针对性优化建议</p></div>
+        </div>
+        <div>
+          <div class="detail-section-title">📈 成果 Impact</div>
+          <div class="impact-item" style="background:#dbeafe;">
+            <span class="impact-metric" style="color:#2563eb;">+38%</span>
+            <span class="impact-desc">完单量显著增量（学生特权 AB 实验策略推全）</span>
+          </div>
+          <div class="impact-item" style="background:#dbeafe;">
+            <span class="impact-metric" style="color:#2563eb;">+5%</span>
+            <span class="impact-desc">预计接完率提升（场站归因与调价优化）</span>
+          </div>
+          <div class="impact-item" style="background:#dbeafe;">
+            <span class="impact-metric" style="color:#2563eb;">+5%</span>
+            <span class="impact-desc">发完率提升（携宠出行策略优化）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="detail-meituan" class="exp-detail">
+      <div class="exp-detail-head">
+        <div class="exp-logo" style="background:linear-gradient(135deg,#f59e0b,#f97316);width:2.5rem;height:2.5rem;border-radius:.75rem;font-size:1rem;">美</div>
+        <div>
+          <h3>美团 · 用增渠道运营实习生</h3>
+          <p class="text-xs text-muted">休丽业务 | 2025.03 – 2025.07</p>
+        </div>
+      </div>
+      <div class="exp-detail-inner">
+        <div>
+          <div class="detail-section-title">🎯 职责 Responsibility</div>
+          <div class="resp-item"><strong>大促运营</strong><p>深度参与 4 场 S 级节点大促（踏青季、超品日等）的全链路运营，与销售团队对接，动员商家提供优质供给，保障招商选品结构及资源位配置，协调多方资源推动活动机制迭代</p></div>
+          <div class="resp-item"><strong>站外投放</strong><p>运营 10+ 站外权益生态渠道，通过渠道分析、差异化券投放和渠道拓展，驱动日均订单持续提升</p></div>
+          <div class="resp-item"><strong>数据基建</strong><p>独立搭建商品交易、券转化、交易人群画像 3 张看板，满足数据周度监控与异动排查；分析渠道爆品画像，结合站内数据进行新客行为分析</p></div>
+        </div>
+        <div>
+          <div class="detail-section-title">📈 成果 Impact</div>
+          <div class="impact-item" style="background:#fef3c7;">
+            <span class="impact-metric" style="color:#d97706;">100%</span>
+            <span class="impact-desc">活动 GMV 达成率（4 场 S 级大促全部达标）</span>
+          </div>
+          <div class="impact-item" style="background:#fef3c7;">
+            <span class="impact-metric" style="color:#d97706;">+200pp</span>
+            <span class="impact-desc">日均订单提升（站外差异化券投放驱动）</span>
+          </div>
+          <div class="impact-item" style="background:#fef3c7;">
+            <span class="impact-metric" style="color:#d97706;">3 张</span>
+            <span class="impact-desc">独立搭建数据看板，支撑周度监控与异动排查</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="detail-dewu" class="exp-detail">
+      <div class="exp-detail-head">
+        <div class="exp-logo" style="background:linear-gradient(135deg,#475569,#1e293b);width:2.5rem;height:2.5rem;border-radius:.75rem;font-size:1rem;">得</div>
+        <div>
+          <h3>得物 · 策略运营实习生</h3>
+          <p class="text-xs text-muted">费率 / 补贴业务 | 2024.10 – 2025.01</p>
+        </div>
+      </div>
+      <div class="exp-detail-inner">
+        <div>
+          <div class="detail-section-title">🎯 职责 Responsibility</div>
+          <div class="resp-item"><strong>费率测算</strong><p>使用 SQL 和 Excel 测算商家返利、费率和补贴等数据，撰写并优化 6 份 SOP，对日常运营显著提效</p></div>
+          <div class="resp-item"><strong>调价监控</strong><p>设计调价商家流失指标体系并搭建看板，监控 4 类调价场景的异常波动并设置预警，实现周度智能监控</p></div>
+          <div class="resp-item"><strong>商家运营支持</strong><p>参与 100+ 商家调研，梳理招商流程与产品问题，分析 ROI 与流失情况，为策略优化提供决策依据</p></div>
+        </div>
+        <div>
+          <div class="detail-section-title">📈 成果 Impact</div>
+          <div class="impact-item" style="background:#f1f5f9;">
+            <span class="impact-metric" style="color:#475569;">+50%</span>
+            <span class="impact-desc">运营提效（6 份 SOP 优化后日常操作效率）</span>
+          </div>
+          <div class="impact-item" style="background:#f1f5f9;">
+            <span class="impact-metric" style="color:#475569;">4 类</span>
+            <span class="impact-desc">调价场景监控体系，实现周度异常预警</span>
+          </div>
+          <div class="impact-item" style="background:#f1f5f9;">
+            <span class="impact-metric" style="color:#475569;">100+</span>
+            <span class="impact-desc">商家调研样本，支撑费率策略优化</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────── SKILLS ──────────────── -->
+<section id="skills" class="section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <div class="section-label">⚡ Skills & Expertise</div>
+      <h2 class="section-title">技能箱</h2>
+      <p class="section-subtitle">数据 × 运营 × 产品的复合能力体系</p>
+    </div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="switchTab('overview')">候选人画像</button>
+      <button class="tab-btn" onclick="switchTab('details')">技能详情</button>
+    </div>
+
+    <!-- Overview tab -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="grid-2" style="align-items:start;">
+        <div>
+          <h3 style="margin-bottom:1rem;">角色标签</h3>
+          <div class="role-tags">
+            <span class="role-tag tag--violet">Business Analyst</span>
+            <span class="role-tag tag--pink">Growth Hacker</span>
+            <span class="role-tag tag--blue">Data-Driven</span>
+            <span class="role-tag" style="background:#fff7ed;color:#f97316;">渠道运营</span>
+            <span class="role-tag tag--green">策略运营</span>
+            <span class="role-tag" style="background:#ecfeff;color:#0891b2;">用户增长</span>
+            <span class="role-tag tag--violet">BA @ ECNU</span>
+            <span class="role-tag tag--pink">AI Native</span>
+          </div>
+          <div class="core-box"><h4>核心优势</h4><p>三段用增实战经验（哈啰/美团/得物），具备从数据采集、指标体系搭建到增长策略落地的全链路能力</p></div>
+          <div class="core-box"><h4>技术栈</h4><p>SQL · Excel · Tableau · Python · A/B 实验 · 异动分析 · Xmind · ProcessOn</p></div>
+          <div class="core-box"><h4>AI 赋能</h4><p>GenAI + STEAM 教育研究背景 · Vibe Coding 实践 · n8n 自动化工作流 · Claude/GPT 深度使用</p></div>
+        </div>
+        <div class="radar-wrap">
+          <h3>能力雷达图</h3>
+          <svg viewBox="0 0 300 280" width="100%" style="max-height:320px;">
+            <defs>
+              <radialGradient id="radarFill" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#7c3aed" stop-opacity=".5"/>
+                <stop offset="100%" stop-color="#ec4899" stop-opacity=".2"/>
+              </radialGradient>
+            </defs>
+            <!-- Grid circles -->
+            <g transform="translate(150,140)">
+              <circle r="80" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+              <circle r="60" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+              <circle r="40" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+              <circle r="20" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+              <!-- Axis lines (6 axes) -->
+              <line x1="0" y1="-80" x2="0" y2="80" stroke="#e5e7eb" stroke-width="1"/>
+              <line x1="-69.3" y1="-40" x2="69.3" y2="40" stroke="#e5e7eb" stroke-width="1"/>
+              <line x1="-69.3" y1="40" x2="69.3" y2="-40" stroke="#e5e7eb" stroke-width="1"/>
+              <!-- Radar polygon: SQL/数据90, AB实验88, 运营增长90, Python78, 用户调研85, 指标体系88 -->
+              <!-- Angles: 0=top(-90°), then +60° each -->
+              <!-- Points (r*score/100): 
+                   SQL:90 → r=72, angle=-90° → (0,-72)
+                   AB实验:88 → r=70.4, angle=-30° → (35.2,-61)
+                   运营增长:90 → r=72, angle=30° → (36,-62.4)  
+                   Python:78 → r=62.4, angle=90° → (0,62.4)
+                   用户调研:85 → r=68, angle=150° → (-34,-58.9) wait...
+                   Actually for polygon with 6 vertices evenly spaced:
+                   angle0 = -90° = -π/2
+                   v0: SQL/数据 90 → (80*0.90*cos(-90°), 80*0.90*sin(-90°)) = (0, -72)
+                   v1: AB实验 88 → angle=-90+60=-30° = (80*0.88*cos(-30°), 80*0.88*sin(-30°)) = (61.1, -35.2)
+                   v2: 运营增长 90 → angle=30° = (80*0.90*cos(30°), 80*0.90*sin(30°)) = (62.4, 36)
+                   v3: Python 78 → angle=90° = (0, 80*0.78) = (0, 62.4)
+                   v4: 用户调研 85 → angle=150° = (80*0.85*cos(150°), 80*0.85*sin(150°)) = (-58.9, 34)
+                   v5: 指标体系 88 → angle=210° = (80*0.88*cos(210°), 80*0.88*sin(210°)) = (-61.1, -35.2)
+              -->
+              <polygon points="0,-72 61.1,-35.2 62.4,36 0,62.4 -58.9,34 -61.1,-35.2"
+                fill="url(#radarFill)" stroke="#7c3aed" stroke-width="2"/>
+              <!-- Dots -->
+              <circle cx="0" cy="-72" r="4" fill="#7c3aed"/>
+              <circle cx="61.1" cy="-35.2" r="4" fill="#7c3aed"/>
+              <circle cx="62.4" cy="36" r="4" fill="#ec4899"/>
+              <circle cx="0" cy="62.4" r="4" fill="#ec4899"/>
+              <circle cx="-58.9" cy="34" r="4" fill="#ec4899"/>
+              <circle cx="-61.1" cy="-35.2" r="4" fill="#7c3aed"/>
+              <!-- Labels -->
+              <text x="0" y="-86" text-anchor="middle" font-size="11" fill="#6b7280">SQL / 数据</text>
+              <text x="76" y="-30" text-anchor="start" font-size="11" fill="#6b7280">A/B 实验</text>
+              <text x="72" y="44" text-anchor="start" font-size="11" fill="#6b7280">运营增长</text>
+              <text x="0" y="80" text-anchor="middle" font-size="11" fill="#6b7280">Python</text>
+              <text x="-72" y="44" text-anchor="end" font-size="11" fill="#6b7280">用户调研</text>
+              <text x="-76" y="-30" text-anchor="end" font-size="11" fill="#6b7280">指标体系</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Details tab -->
+    <div id="tab-details" class="tab-panel">
+      <div class="grid-3">
+        <div class="skill-card">
+          <div class="icon-circle grad-blue" style="margin-bottom:.75rem;">🗄</div>
+          <h4>SQL / 数据分析</h4>
+          <span class="skill-level">Proficient</span>
+          <p class="text-sm text-muted">复杂查询、窗口函数；异动分析与指标体系搭建</p>
+          <div class="skill-tags"><span class="skill-tag">SQL</span><span class="skill-tag">Excel</span><span class="skill-tag">Tableau</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="icon-circle" style="background:linear-gradient(135deg,#7c3aed,#9333ea);margin-bottom:.75rem;">🧪</div>
+          <h4>A/B 实验</h4>
+          <span class="skill-level">Proficient</span>
+          <p class="text-sm text-muted">实验方案设计、假设验证、分群分端异质性分析</p>
+          <div class="skill-tags"><span class="skill-tag">AB Testing</span><span class="skill-tag">漏斗分析</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="icon-circle" style="background:linear-gradient(135deg,#ec4899,#db2777);margin-bottom:.75rem;">📈</div>
+          <h4>用户增长运营</h4>
+          <span class="skill-level">Proficient</span>
+          <p class="text-sm text-muted">AARRR 模型、渠道运营、精准投放、大促全链路</p>
+          <div class="skill-tags"><span class="skill-tag">用户增长</span><span class="skill-tag">渠道运营</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="icon-circle grad-green" style="margin-bottom:.75rem;">🐍</div>
+          <h4>Python 数据科学</h4>
+          <span class="skill-level">Intermediate</span>
+          <p class="text-sm text-muted">Pandas 数据处理、LDA 主题分析、多元线性回归建模</p>
+          <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">Pandas</span><span class="skill-tag">数学建模</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="icon-circle" style="background:linear-gradient(135deg,#f59e0b,#f97316);margin-bottom:.75rem;">🔍</div>
+          <h4>用户调研方法</h4>
+          <span class="skill-level">Proficient</span>
+          <p class="text-sm text-muted">问卷设计、用户访谈、竞品调研、用户画像构建</p>
+          <div class="skill-tags"><span class="skill-tag">用户访谈</span><span class="skill-tag">竞品分析</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="icon-circle" style="background:linear-gradient(135deg,#06b6d4,#3b82f6);margin-bottom:.75rem;">🤖</div>
+          <h4>AI 工具应用</h4>
+          <span class="skill-level">Intermediate</span>
+          <p class="text-sm text-muted">Claude / GPT Prompt 工程，Vibe Coding，n8n 自动化</p>
+          <div class="skill-tags"><span class="skill-tag">Claude</span><span class="skill-tag">Vibe Coding</span><span class="skill-tag">n8n</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────── LEARNING ──────────────── -->
+<section id="learning" class="section section--alt">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <div class="section-label">📖 Learning & Exploration</div>
+      <h2 class="section-title">学习与探索</h2>
+      <p class="section-subtitle">持续学习，用 AI 赋能个人成长</p>
+    </div>
+
+    <div class="learn-tabs">
+      <button class="learn-tab active-ai" id="tab-ai-btn" onclick="switchLearn('ai')">🤖 AI 学习 &amp; Vibe Coding</button>
+      <button class="learn-tab" id="tab-xhs-btn" onclick="switchLearn('xhs')">📕 小红书运营</button>
+    </div>
+
+    <!-- AI Panel -->
+    <div id="panel-ai">
+      <div class="learn-intro">
+        <div class="icon-circle grad-violet" style="flex-shrink:0;">✦</div>
+        <div>
+          <h3 style="margin-bottom:.3rem;">我的 AI 学习路径</h3>
+          <p>从 Prompt Engineering 入门，到 Vibe Coding 用 AI 搭建完整产品，再到 n8n 工作流自动化——我相信 AI Native 的工作方式是未来职场的核心竞争力。以下是我在 AI 工具应用与 Vibe Coding 方向的实践作品。</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="proj-card highlight">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1580863651276-3a1669b2e65a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80" alt="Portfolio"/>
+            <div class="proj-overlay"></div>
+            <div class="proj-icon grad-violet-pink">🌐</div>
+            <div class="proj-badge">✨ 本站</div>
+          </div>
+          <div class="proj-body">
+            <h4>个人作品集网站</h4>
+            <p>用 Vibe Coding + Figma Make 构建的这个交互式简历 SPA，含 AI 岗位匹配器、雷达图、动态展开卡片等交互。</p>
+            <div class="skill-tags" style="margin-bottom:.75rem;"><span class="skill-tag">React</span><span class="skill-tag">Tailwind</span><span class="skill-tag">Figma Make</span><span class="skill-tag">AI</span></div>
+            <a href="#" class="proj-link">查看作品 →</a>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1759661966728-4a02e3c6ed91?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80" alt="Dashboard"/>
+            <div class="proj-overlay"></div>
+            <div class="proj-icon grad-blue">💻</div>
+          </div>
+          <div class="proj-body">
+            <h4>数据看板生成器</h4>
+            <p>借助 Claude 辅助编写 Python 数据可视化脚本，快速生成业务指标看板，无需手动调 matplotlib。</p>
+            <div class="skill-tags" style="margin-bottom:.75rem;"><span class="skill-tag">Python</span><span class="skill-tag">Claude</span><span class="skill-tag">Recharts</span></div>
+            <a href="#" class="proj-link">查看作品 →</a>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80" alt="Workflow"/>
+            <div class="proj-overlay"></div>
+            <div class="proj-icon grad-orange">⚙️</div>
+          </div>
+          <div class="proj-body">
+            <h4>AI 自动化工作流</h4>
+            <p>用 n8n 搭建内容摘要 + 定时推送工作流，连接 OpenAI API 实现每日信息汇总自动化。</p>
+            <div class="skill-tags" style="margin-bottom:.75rem;"><span class="skill-tag">n8n</span><span class="skill-tag">OpenAI</span><span class="skill-tag">Automation</span></div>
+            <a href="#" class="proj-link">查看作品 →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Academic -->
+      <div class="academic-card">
+        <div class="academic-head">
+          <div class="icon-circle grad-orange" style="width:3rem;height:3rem;border-radius:.875rem;font-size:1.3rem;">📚</div>
+          <div>
+            <h3>硕士学位论文</h3>
+            <p class="text-sm text-muted">华东师范大学 · 商业分析 · 2026</p>
+          </div>
+        </div>
+        <h4 style="margin-bottom:.75rem;">《生成式 AI 赋能 STEAM 教育的应用研究》</h4>
+        <p class="text-sm text-muted" style="line-height:1.7;margin-bottom:1rem;">研究生成式 AI（GenAI）技术在 STEAM 教育场景中的落地路径，通过问卷调研与实验设计验证 AI 工具对学生创造力与学习效能的正向影响，沉淀 AI × 教育的方法论框架。</p>
+        <div class="academic-stats">
+          <div class="academic-stat"><div class="val">500+</div><div class="lab">调研 STEAM 师生</div></div>
+          <div class="academic-stat"><div class="val">GenAI</div><div class="lab">辅助教学实验</div></div>
+          <div class="academic-stat"><div class="val">LDA</div><div class="lab">Python 文本分析</div></div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">GenAI</span><span class="skill-tag">STEAM</span><span class="skill-tag">Education Research</span><span class="skill-tag">Python</span><span class="skill-tag">LDA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- XHS Panel -->
+    <div id="panel-xhs" style="display:none;">
+      <div class="xhs-layout">
+        <!-- Profile -->
+        <div>
+          <div class="xhs-profile">
+            <div class="xhs-cover"></div>
+            <div class="xhs-body">
+              <div class="xhs-avatar-wrap"><div class="xhs-avatar">绮</div></div>
+              <h3 style="margin-bottom:.25rem;">harveygogoo</h3>
+              <p class="text-xs text-muted" style="margin-bottom:1rem;">BA @ ECNU | 数据 × 运营 × AI | 记录成长</p>
+              <div class="xhs-stats">
+                <div class="xhs-stat"><div class="val">持续更新</div><div class="lab">笔记</div></div>
+                <div class="xhs-stat"><div class="val">成长中</div><div class="lab">粉丝</div></div>
+                <div class="xhs-stat"><div class="val">真实分享</div><div class="lab">获赞</div></div>
+              </div>
+              <h4 style="margin-bottom:.75rem;">内容方向</h4>
+              <div class="xhs-topics">
+                <span class="xhs-topic">💼 职场成长</span>
+                <span class="xhs-topic">🤖 AI 工具</span>
+                <span class="xhs-topic">📋 求职干货</span>
+                <span class="xhs-topic">📚 研究生日常</span>
+                <span class="xhs-topic">📊 数据分析</span>
+              </div>
+              <div class="xhs-tip">📌 记录大厂实习复盘、AI 工具实践心得、求职干货与研究生日常。内容持续更新中，欢迎搜索 <strong>harveygogoo</strong> 找到我。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Posts -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+            <h3>近期笔记预览</h3>
+            <span class="tag" style="font-size:.7rem;">内容持续更新 🔄</span>
+          </div>
+          <div class="xhs-posts-grid">
+            <div class="post-card">
+              <div class="post-img">
+                <img src="https://images.unsplash.com/photo-1738255654134-1877cb984a8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400&q=80" alt="post1"/>
+                <div class="post-overlay"></div>
+                <span class="post-tag-badge" style="background:#ede9fe;color:#7c3aed;">职场成长</span>
+              </div>
+              <div class="post-body">
+                <p>实习复盘 | 哈啰顺风车 4 个月，我学会了什么</p>
+                <div class="post-footer">
+                  <div class="post-likes"><span class="heart">♥</span> 284</div>
+                  <span>💬 评论</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="post-card">
+              <div class="post-img">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400&q=80" alt="post2"/>
+                <div class="post-overlay"></div>
+                <span class="post-tag-badge" style="background:#dbeafe;color:#2563eb;">AI 工具</span>
+              </div>
+              <div class="post-body">
+                <p>用 AI 工具写周报，效率提升 3 倍的方法论</p>
+                <div class="post-footer">
+                  <div class="post-likes"><span class="heart">♥</span> 512</div>
+                  <span>💬 评论</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="post-card">
+              <div class="post-img">
+                <img src="https://images.unsplash.com/photo-1613401648755-5e6d691537ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400&q=80" alt="post3"/>
+                <div class="post-overlay"></div>
+                <span class="post-tag-badge" style="background:#fce7f3;color:#db2777;">求职干货</span>
+              </div>
+              <div class="post-body">
+                <p>大厂实习面试 | BA 方向常见题型整理</p>
+                <div class="post-footer">
+                  <div class="post-likes"><span class="heart">♥</span> 761</div>
+                  <span>💬 评论</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="post-card">
+              <div class="post-img">
+                <img src="https://images.unsplash.com/photo-1774801935453-32c1e8b904e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400&q=80" alt="post4"/>
+                <div class="post-overlay"></div>
+                <span class="post-tag-badge" style="background:#fff7ed;color:#c2410c;">研究生日常</span>
+              </div>
+              <div class="post-body">
+                <p>硕士 in 上海｜备战秋招的日常记录</p>
+                <div class="post-footer">
+                  <div class="post-likes"><span class="heart">♥</span> 198</div>
+                  <span>💬 评论</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="xhs-cta">
+            <div class="xhs-cta-icon">⭐</div>
+            <div>
+              <h4>关注我的小红书</h4>
+              <p>搜索 <span>harveygogoo</span>，获取最新内容更新</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────── FOOTER ──────────────── -->
+<footer>
+  <p>邱绮婷 · Qiu Qiting &nbsp;|&nbsp; BA @ ECNU &nbsp;|&nbsp; Growth Hacker</p>
+  <p>Built with Figma Make + Vibe Coding · © 2026</p>
+</footer>
+
+<script>
+// Scroll helper
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Mobile menu
+function toggleMenu() {
+  const nav = document.getElementById('mobile-nav');
+  nav.style.display = nav.style.display === 'none' ? 'block' : 'none';
+}
+
+// Skills tabs
+function switchTab(tab) {
+  document.getElementById('tab-overview').classList.remove('active');
+  document.getElementById('tab-details').classList.remove('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', (tab === 'overview' && i === 0) || (tab === 'details' && i === 1));
+  });
+}
+
+// Experience toggle
+let activeExp = null;
+function toggleExp(id) {
+  if (activeExp === id) {
+    document.getElementById('detail-' + id).classList.remove('show');
+    document.getElementById('card-' + id).classList.remove('active');
+    activeExp = null;
+    return;
+  }
+  if (activeExp) {
+    document.getElementById('detail-' + activeExp).classList.remove('show');
+    document.getElementById('card-' + activeExp).classList.remove('active');
+  }
+  document.getElementById('detail-' + id).classList.add('show');
+  document.getElementById('card-' + id).classList.add('active');
+  activeExp = id;
+  setTimeout(() => document.getElementById('detail-' + id).scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+}
+
+// Learning section tabs
+function switchLearn(section) {
+  const aiBtn = document.getElementById('tab-ai-btn');
+  const xhsBtn = document.getElementById('tab-xhs-btn');
+  const aiPanel = document.getElementById('panel-ai');
+  const xhsPanel = document.getElementById('panel-xhs');
+
+  if (section === 'ai') {
+    aiPanel.style.display = 'block';
+    xhsPanel.style.display = 'none';
+    aiBtn.className = 'learn-tab active-ai';
+    xhsBtn.className = 'learn-tab';
+  } else {
+    aiPanel.style.display = 'none';
+    xhsPanel.style.display = 'block';
+    aiBtn.className = 'learn-tab';
+    xhsBtn.className = 'learn-tab active-xhs';
+  }
+}
+
+// AI Matcher
+const matchData = [
+  { category: '数据分析能力', score: 93, reasoning: 'SQL、Python、Tableau、A/B实验全栈掌握，具备从取数到洞察的完整分析链路' },
+  { category: '运营增长思维', score: 91, reasoning: '哈啰/美团/得物三段用增经历，覆盖渠道运营、策略运营、商业分析全方向' },
+  { category: '产品与业务 Sense', score: 86, reasoning: '全链路运营经验丰富，理解用户-场景-供给三角，具备产品迭代视角' },
+  { category: 'AI 工具应用', score: 89, reasoning: 'GenAI + STEAM 教育研究背景，Vibe Coding 实践者，AI 原生工作方式' },
+];
+
+function runMatch() {
+  const jd = document.getElementById('jd-input').value.trim();
+  if (!jd) return;
+  const btn = document.querySelector('.btn--primary');
+  btn.textContent = '⟳ AI 分析中...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    const jdLower = jd.toLowerCase();
+    const results = matchData.map(r => {
+      let delta = Math.floor(Math.random() * 6) - 2;
+      if ((jdLower.includes('数据') || jdLower.includes('sql')) && r.category.includes('数据')) delta += 3;
+      if ((jdLower.includes('运营') || jdLower.includes('增长')) && r.category.includes('运营')) delta += 3;
+      if ((jdLower.includes('产品') || jdLower.includes('分析')) && r.category.includes('产品')) delta += 3;
+      if ((jdLower.includes('ai') || jdLower.includes('人工智能')) && r.category.includes('AI')) delta += 3;
+      return { ...r, score: Math.min(99, Math.max(70, r.score + delta)) };
+    });
+
+    const container = document.getElementById('match-items');
+    container.innerHTML = results.map(r => `
+      <div class="match-item">
+        <div class="match-item-top">
+          <span class="text-sm">${r.category}</span>
+          <span class="match-item-score">${r.score}%</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" style="width:0%" data-width="${r.score}%"></div>
+        </div>
+        <p>${r.reasoning}</p>
+      </div>
+    `).join('');
+
+    const result = document.getElementById('match-result');
+    result.style.display = 'block';
+
+    // Animate bars
+    setTimeout(() => {
+      document.querySelectorAll('.progress-bar').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    }, 50);
+
+    btn.innerHTML = '✦ 开始匹配';
+    btn.disabled = false;
+  }, 1800);
+}
+</script>
+</body>
+</html>
