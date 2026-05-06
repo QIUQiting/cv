@@ -1,5 +1,6 @@
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { EducationSection } from './components/EducationSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { SkillsSection } from './components/SkillsSection';
 import { LearningSection } from './components/LearningSection';
@@ -9,6 +10,7 @@ export default function App() {
     <div className="min-h-screen">
       <Header />
       <HeroSection />
+      <EducationSection />
       <ExperienceSection />
       <SkillsSection />
       <LearningSection />

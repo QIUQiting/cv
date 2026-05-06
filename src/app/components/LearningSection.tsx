@@ -1,13 +1,12 @@
 import { useState } from 'react';
-import { BookOpen, Code2, Sparkles, ExternalLink, Bot, Workflow, Globe, Heart, MessageCircle, Share2, Star, Bookmark } from 'lucide-react';
+import { BookOpen, Code2, Sparkles, ExternalLink, Bot, Workflow, Globe, Heart, Share2, Star, Bookmark, Eye, FileSearch, FlaskConical } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 
-// Vibe Coding projects
 const vibeCodingProjects = [
   {
     id: 'portfolio',
     title: '个人作品集网站',
-    desc: '用 Vibe Coding + Figma Make 构建的这个交互式简历 SPA，含 AI 岗位匹配器、雷达图、动态展开卡片等交互。',
+    desc: '用 Vibe Coding + Figma Make 构建的这个交互式简历 SPA，含 AI 岗位匹配器、项目展示卡片等交互。',
     tags: ['React', 'Tailwind', 'Figma Make', 'AI'],
     color: 'from-violet-500 to-pink-500',
     icon: Globe,
@@ -39,48 +38,60 @@ const vibeCodingProjects = [
   },
 ];
 
-// Xiaohongshu mock post data
-const xhsPosts = [
+const researchProjects = [
   {
-    id: 1,
-    title: '实习复盘 | 哈啰顺风车 4 个月，我学会了什么',
-    likes: 284,
-    image: 'https://images.unsplash.com/photo-1738255654134-1877cb984a8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400&q=80',
-    tag: '职场成长',
-    tagColor: 'bg-violet-100 text-violet-600',
+    id: 'covid-research',
+    title: '基于网络挖掘的新冠感染时空演化规律研究',
+    period: '2023.03 - 2023.06',
+    institution: '中国石油大学',
+    description: '运用 Python 对数十万条文本数据进行清洗、LDA 主题分析，绘制时空演化，使用多元线性回归等方法建立监测模型。',
+    tags: ['Python', 'LDA', '数学建模'],
+    color: 'from-green-500 to-emerald-500',
+    icon: FlaskConical,
   },
   {
-    id: 2,
-    title: '用 AI 工具写周报，效率提升 3 倍的方法论',
-    likes: 512,
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400&q=80',
-    tag: 'AI 工具',
-    tagColor: 'bg-blue-100 text-blue-600',
-  },
-  {
-    id: 3,
-    title: '大厂实习面试 | BA 方向常见题型整理',
-    likes: 761,
-    image: 'https://images.unsplash.com/photo-1613401648755-5e6d691537ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400&q=80',
-    tag: '求职干货',
-    tagColor: 'bg-pink-100 text-pink-600',
-  },
-  {
-    id: 4,
-    title: '硕士 in 上海｜备战秋招的日常记录',
-    likes: 198,
-    image: 'https://images.unsplash.com/photo-1774801935453-32c1e8b904e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400&q=80',
-    tag: '研究生日常',
-    tagColor: 'bg-orange-100 text-orange-600',
+    id: 'cultural-research',
+    title: '《数智时代上海文化新业态与新消费研究》',
+    period: '2024.06 - 2024.08',
+    institution: '华东师范大学',
+    description: '设计问卷并采集和处理底稿数据，构建细分用户消费偏好画像，产出数智文化产品消费研究报告。',
+    tags: ['用户调研', '数据分析', '案例研究'],
+    color: 'from-orange-400 to-amber-500',
+    icon: FileSearch,
   },
 ];
 
-const xhsTopics = [
-  { label: '职场成长', icon: '💼' },
-  { label: 'AI 工具', icon: '🤖' },
-  { label: '求职干货', icon: '📋' },
-  { label: '研究生日常', icon: '📚' },
-  { label: '数据分析', icon: '📊' },
+const xhsPosts = [
+  {
+    id: 1,
+    title: '女生考研，你比想象中更厉害',
+    likes: 3020,
+    views: 49789,
+    image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80',
+    tag: '女性成长',
+    tagColor: 'bg-rose-100 text-rose-600',
+    desc: '分享了自己考研时打破性别偏见、勇于报考985并成功上岸的经历，鼓励女生要敢于追求更大的目标。',
+  },
+  {
+    id: 2,
+    title: '玛丽小贝回来后，才吃完晋江老总和hcb的瓜',
+    likes: 129,
+    views: 917,
+    image: 'https://images.unsplash.com/photo-1512314889357-e157c22f938d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80',
+    tag: '女性思考',
+    tagColor: 'bg-pink-100 text-pink-600',
+    desc: '为什么我们女生觉醒之后，越来越难忍受网文里的厌女词汇？因为我们真的累了。',
+  },
+  {
+    id: 3,
+    title: '江浙沪小镇游，谁能不爱高邮',
+    likes: 79,
+    views: 11718,
+    image: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80',
+    tag: '生活记录',
+    tagColor: 'bg-orange-100 text-orange-600',
+    desc: '分享在江浙沪周边的旅行见闻和生活感悟，文笔细腻。',
+  },
 ];
 
 export function LearningSection() {
@@ -89,7 +100,6 @@ export function LearningSection() {
   return (
     <section id="learning" className="py-24 px-4 sm:px-6 lg:px-8 bg-accent/20">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-background border border-border rounded-full mb-4">
             <BookOpen className="w-4 h-4" />
@@ -99,7 +109,6 @@ export function LearningSection() {
           <p className="text-muted-foreground text-sm">持续学习，用 AI 赋能个人成长</p>
         </div>
 
-        {/* Section switcher */}
         <div className="flex justify-center gap-3 mb-12">
           <button
             onClick={() => setActiveSection('ai')}
@@ -121,14 +130,12 @@ export function LearningSection() {
             }`}
           >
             <span className="w-4 h-4 flex items-center justify-center">📕</span>
-            小红书运营
+            小红书 @talia
           </button>
         </div>
 
-        {/* ── AI & Vibe Coding ── */}
         {activeSection === 'ai' && (
           <div>
-            {/* Intro */}
             <div className="flex items-start gap-4 p-6 bg-gradient-to-r from-violet-50 to-indigo-50 border border-violet-100 rounded-2xl mb-10">
               <div className="w-10 h-10 bg-gradient-to-br from-violet-500 to-indigo-500 rounded-xl flex items-center justify-center shrink-0">
                 <Sparkles className="w-5 h-5 text-white" />
@@ -143,7 +150,6 @@ export function LearningSection() {
               </div>
             </div>
 
-            {/* Project cards - masonry style */}
             <div className="grid md:grid-cols-3 gap-5">
               {vibeCodingProjects.map((proj) => {
                 const Icon = proj.icon;
@@ -154,7 +160,6 @@ export function LearningSection() {
                       proj.highlight ? 'border-violet-300 ring-1 ring-violet-200' : 'border-border'
                     }`}
                   >
-                    {/* Image */}
                     <div className="relative h-40 overflow-hidden">
                       <ImageWithFallback
                         src={proj.image}
@@ -169,7 +174,7 @@ export function LearningSection() {
                       </div>
                       {proj.highlight && (
                         <span className="absolute top-3 right-3 px-2 py-0.5 bg-violet-500 text-white text-xs rounded-full">
-                          ✨ 本站
+                          ✨ 本网站
                         </span>
                       )}
                     </div>
@@ -199,170 +204,140 @@ export function LearningSection() {
               })}
             </div>
 
-            {/* Academic card */}
-            <div className="mt-8 bg-card border border-border rounded-2xl p-6 sm:p-8">
-              <div className="flex items-start gap-4 mb-5">
-                <div className="w-12 h-12 bg-gradient-to-br from-orange-400 to-red-500 rounded-xl flex items-center justify-center shrink-0 shadow">
-                  <BookOpen className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="mb-1">硕士学位论文</h3>
-                  <p className="text-sm text-muted-foreground">华东师范大学 · 商业分析 · 2026</p>
-                </div>
+            <div className="mt-8">
+              <div className="flex items-center gap-2 mb-6">
+                <FlaskConical className="w-5 h-5 text-orange-500" />
+                <h3 className="text-lg font-semibold">相关研究项目</h3>
               </div>
-              <h4 className="mb-3">《生成式 AI 赋能 STEAM 教育的应用研究》</h4>
-              <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-                研究生成式 AI（GenAI）技术在 STEAM 教育场景中的落地路径，通过问卷调研与实验设计验证 AI 工具对学生创造力与学习效能的正向影响，沉淀 AI × 教育的方法论框架。
-              </p>
-              <div className="grid sm:grid-cols-3 gap-3 mb-5">
-                {[
-                  { stat: '500+', label: '调研 STEAM 教师与学生' },
-                  { stat: 'GenAI', label: '辅助教学实验方案' },
-                  { stat: 'LDA', label: 'Python 文本主题分析' },
-                ].map((item) => (
-                  <div key={item.stat} className="p-3 bg-orange-50 rounded-xl text-center">
-                    <p className="text-sm text-orange-600 mb-0.5">{item.stat}</p>
-                    <p className="text-xs text-muted-foreground">{item.label}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {['GenAI', 'STEAM', 'Education Research', 'Python', 'LDA'].map((tag) => (
-                  <span key={tag} className="px-3 py-1 bg-accent border border-border rounded-full text-xs">
-                    {tag}
-                  </span>
-                ))}
+              
+              <div className="grid md:grid-cols-2 gap-6">
+                {researchProjects.map((project) => {
+                  const Icon = project.icon;
+                  return (
+                    <div
+                      key={project.id}
+                      className="bg-card border border-border rounded-2xl p-6 hover:shadow-lg transition-shadow"
+                    >
+                      <div className="flex items-start gap-4 mb-4">
+                        <div className={`w-12 h-12 bg-gradient-to-br ${project.color} rounded-xl flex items-center justify-center shadow shrink-0`}>
+                          <Icon className="w-6 h-6 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <h4 className="font-semibold mb-1">{project.title}</h4>
+                          <p className="text-xs text-muted-foreground">{project.institution} · {project.period}</p>
+                        </div>
+                      </div>
+                      
+                      <p className="text-sm text-muted-foreground mb-4 leading-relaxed">{project.description}</p>
+                      
+                      <div className="flex flex-wrap gap-2">
+                        {project.tags.map((tag) => (
+                          <span key={tag} className="px-3 py-1 bg-accent border border-border rounded-full text-xs">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
         )}
 
-        {/* ── Xiaohongshu ── */}
         {activeSection === 'xhs' && (
-          <div>
-            <div className="grid lg:grid-cols-5 gap-8">
-              {/* Left: Profile card */}
-              <div className="lg:col-span-2">
-                <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-md sticky top-20">
-                  {/* Cover banner */}
-                  <div className="h-24 bg-gradient-to-r from-red-400 via-rose-400 to-pink-400" />
-
-                  <div className="px-6 pb-6">
-                    {/* Avatar */}
-                    <div className="-mt-8 mb-3">
-                      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-red-400 to-pink-500 border-4 border-white flex items-center justify-center text-white shadow-md">
-                        <span className="text-xl">绮</span>
-                      </div>
-                    </div>
-
-                    <h3 className="mb-0.5">harveygogoo</h3>
-                    <p className="text-xs text-muted-foreground mb-4">
-                      BA @ ECNU | 数据 × 运营 × AI | 记录成长
-                    </p>
-
-                    {/* Stats */}
-                    <div className="grid grid-cols-3 gap-2 mb-5">
-                      {[
-                        { value: '持续更新', label: '笔记' },
-                        { value: '成长中', label: '粉丝' },
-                        { value: '真实分享', label: '获赞' },
-                      ].map((item) => (
-                        <div key={item.label} className="text-center p-2 bg-rose-50 rounded-xl">
-                          <p className="text-xs text-rose-500 mb-0.5">{item.value}</p>
-                          <p className="text-xs text-muted-foreground">{item.label}</p>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Topics */}
-                    <h4 className="mb-3">内容方向</h4>
-                    <div className="flex flex-wrap gap-2 mb-5">
-                      {xhsTopics.map((topic) => (
-                        <span
-                          key={topic.label}
-                          className="flex items-center gap-1 px-3 py-1.5 bg-red-50 text-red-600 rounded-full text-xs"
-                        >
-                          <span>{topic.icon}</span>
-                          {topic.label}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="p-3 bg-accent/40 rounded-xl">
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        📌 记录大厂实习复盘、AI 工具实践心得、求职干货与研究生日常。
-                        内容持续更新中，欢迎搜索 <strong className="text-foreground">harveygogoo</strong> 找到我。
-                      </p>
-                    </div>
-                  </div>
+          <div className="grid lg:grid-cols-2 gap-8">
+            <div className="bg-card border border-border rounded-2xl p-6">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-16 h-16 rounded-full overflow-hidden border-4 border-rose-200">
+                  <ImageWithFallback
+                    src="/avatar.jpg"
+                    alt="talia"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-lg">@talia</h3>
+                  <p className="text-xs text-muted-foreground italic">看见，她</p>
                 </div>
               </div>
 
-              {/* Right: Post grid */}
-              <div className="lg:col-span-3">
-                <div className="flex items-center justify-between mb-5">
-                  <h3>近期笔记预览</h3>
-                  <span className="text-xs text-muted-foreground px-3 py-1 bg-background border border-border rounded-full">
-                    内容持续更新 🔄
-                  </span>
+              <div className="grid grid-cols-3 gap-4 mb-6">
+                <div className="text-center p-3 bg-rose-50 rounded-xl">
+                  <p className="font-bold text-lg text-rose-500">10</p>
+                  <p className="text-xs text-muted-foreground">笔记</p>
                 </div>
+                <div className="text-center p-3 bg-rose-50 rounded-xl">
+                  <p className="font-bold text-lg text-rose-500">42</p>
+                  <p className="text-xs text-muted-foreground">粉丝</p>
+                </div>
+                <div className="text-center p-3 bg-rose-50 rounded-xl">
+                  <p className="font-bold text-lg text-rose-500">4489</p>
+                  <p className="text-xs text-muted-foreground">获赞收藏</p>
+                </div>
+              </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
-                  {xhsPosts.map((post) => (
-                    <div
-                      key={post.id}
-                      className="group bg-card border border-border rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer"
-                    >
-                      <div className="relative h-40 overflow-hidden">
+              <h4 className="font-semibold mb-3">内容方向</h4>
+              <div className="flex flex-wrap gap-2 mb-4">
+                {['✨ 女性成长', '🎬 影剧分享', '📷 生活记录', '📚 读书笔记'].map((topic) => (
+                  <span key={topic} className="px-3 py-1.5 bg-rose-50 text-rose-600 rounded-full text-xs">
+                    {topic}
+                  </span>
+                ))}
+              </div>
+
+              <div className="p-3 bg-accent/40 rounded-xl">
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  📌 记录女性成长思考、影剧分享与生活见闻。<br />
+                  欢迎搜索关注 <strong className="text-foreground">@talia</strong>
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-semibold mb-4">高赞笔记回顾</h4>
+              <div className="space-y-4">
+                {xhsPosts.map((post) => (
+                  <div
+                    key={post.id}
+                    className="bg-card border border-border rounded-2xl overflow-hidden hover:shadow-md transition-shadow"
+                  >
+                    <div className="flex">
+                      <div className="w-32 h-32 shrink-0">
                         <ImageWithFallback
                           src={post.image}
                           alt={post.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                        <span
-                          className={`absolute top-2.5 left-2.5 px-2 py-0.5 ${post.tagColor} rounded-full text-xs`}
-                        >
-                          {post.tag}
-                        </span>
                       </div>
-                      <div className="p-4">
-                        <p className="text-sm mb-3 leading-snug line-clamp-2">{post.title}</p>
-                        <div className="flex items-center justify-between text-muted-foreground">
-                          <div className="flex items-center gap-3 text-xs">
-                            <span className="flex items-center gap-1">
-                              <Heart className="w-3 h-3 text-red-400" />
-                              {post.likes}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <MessageCircle className="w-3 h-3" />
-                              评论
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Bookmark className="w-3.5 h-3.5 hover:text-red-400 transition-colors" />
-                            <Share2 className="w-3.5 h-3.5 hover:text-red-400 transition-colors" />
-                          </div>
+                      <div className="flex-1 p-4 flex flex-col justify-between">
+                        <div>
+                          <span className={`inline-block px-2 py-0.5 ${post.tagColor} rounded-full text-xs mb-1`}>
+                            {post.tag}
+                          </span>
+                          <h5 className="font-medium text-sm mb-1 line-clamp-2">{post.title}</h5>
+                          <p className="text-xs text-muted-foreground line-clamp-2">{post.desc}</p>
+                        </div>
+                        <div className="flex items-center gap-4 text-xs text-muted-foreground mt-2">
+                          <span className="flex items-center gap-1">
+                            <Eye className="w-3 h-3" />
+                            {post.views.toLocaleString()}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Heart className="w-3 h-3 text-rose-400" />
+                            {post.likes.toLocaleString()}
+                          </span>
                         </div>
                       </div>
                     </div>
-                  ))}
-                </div>
-
-                {/* CTA */}
-                <div className="mt-6 p-5 bg-gradient-to-r from-red-50 to-rose-50 border border-red-100 rounded-2xl">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-rose-500 rounded-xl flex items-center justify-center shrink-0">
-                      <Star className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <h4 className="mb-0.5">关注我的小红书</h4>
-                      <p className="text-xs text-muted-foreground">
-                        搜索 <span className="text-red-500">harveygogoo</span>，获取最新内容更新
-                      </p>
-                    </div>
                   </div>
-                </div>
+                ))}
+              </div>
+
+              <div className="mt-4 p-4 bg-gradient-to-r from-rose-50 to-pink-50 border border-rose-100 rounded-xl">
+                <p className="text-sm text-muted-foreground text-center">
+                  搜索关注 <span className="text-rose-500 font-semibold">@talia</span> 获取更多内容
+                </p>
               </div>
             </div>
           </div>
