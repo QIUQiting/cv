@@ -23,7 +23,7 @@ export function Header() {
     { id: 'about', label: '关于我' },
     { id: 'education', label: '教育背景' },
     { id: 'experience', label: '工作经历' },
-    { id: 'skills', label: '技能箱' },
+    { id: 'skills', label: '技能特长' },
     { id: 'learning', label: '学习与探索' },
   ];
 

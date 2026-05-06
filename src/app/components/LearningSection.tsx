@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Code2, Sparkles, ExternalLink, Bot, Workflow, Globe, Heart, Share2, Star, Bookmark, Eye, FileSearch, FlaskConical } from 'lucide-react';
+import { BookOpen, Code2, Sparkles, ExternalLink, Bot, Workflow, Globe, Heart, Share2, Star, Bookmark, Eye, FileSearch, FlaskConical, GraduationCap } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 
 const vibeCodingProjects = [
@@ -10,9 +10,6 @@ const vibeCodingProjects = [
     tags: ['React', 'Tailwind', 'Figma Make', 'AI'],
     color: 'from-violet-500 to-pink-500',
     icon: Globe,
-    image: 'https://images.unsplash.com/photo-1580863651276-3a1669b2e65a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80',
-    link: '#',
-    highlight: true,
   },
   {
     id: 'dashboard',
@@ -21,9 +18,6 @@ const vibeCodingProjects = [
     tags: ['Python', 'Claude', 'Recharts', 'Vibe Coding'],
     color: 'from-blue-500 to-cyan-500',
     icon: Code2,
-    image: 'https://images.unsplash.com/photo-1759661966728-4a02e3c6ed91?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80',
-    link: '#',
-    highlight: false,
   },
   {
     id: 'workflow',
@@ -32,9 +26,6 @@ const vibeCodingProjects = [
     tags: ['n8n', 'OpenAI', 'Automation', 'Workflow'],
     color: 'from-orange-400 to-rose-500',
     icon: Workflow,
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80',
-    link: '#',
-    highlight: false,
   },
 ];
 
@@ -67,7 +58,6 @@ const xhsPosts = [
     title: '女生考研，你比想象中更厉害',
     likes: 3020,
     views: 49789,
-    image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80',
     tag: '女性成长',
     tagColor: 'bg-rose-100 text-rose-600',
     desc: '分享了自己考研时打破性别偏见、勇于报考985并成功上岸的经历，鼓励女生要敢于追求更大的目标。',
@@ -77,7 +67,6 @@ const xhsPosts = [
     title: '玛丽小贝回来后，才吃完晋江老总和hcb的瓜',
     likes: 129,
     views: 917,
-    image: 'https://images.unsplash.com/photo-1512314889357-e157c22f938d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80',
     tag: '女性思考',
     tagColor: 'bg-pink-100 text-pink-600',
     desc: '为什么我们女生觉醒之后，越来越难忍受网文里的厌女词汇？因为我们真的累了。',
@@ -87,7 +76,6 @@ const xhsPosts = [
     title: '江浙沪小镇游，谁能不爱高邮',
     likes: 79,
     views: 11718,
-    image: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80',
     tag: '生活记录',
     tagColor: 'bg-orange-100 text-orange-600',
     desc: '分享在江浙沪周边的旅行见闻和生活感悟，文笔细腻。',
@@ -96,6 +84,12 @@ const xhsPosts = [
 
 export function LearningSection() {
   const [activeSection, setActiveSection] = useState<'ai' | 'xhs'>('ai');
+
+  const projectImages = [
+    'https://picsum.photos/seed/portfolio/400/300',
+    'https://picsum.photos/seed/dashboard/400/300',
+    'https://picsum.photos/seed/workflow/400/300',
+  ];
 
   return (
     <section id="learning" className="py-24 px-4 sm:px-6 lg:px-8 bg-accent/20">
@@ -151,32 +145,19 @@ export function LearningSection() {
             </div>
 
             <div className="grid md:grid-cols-3 gap-5">
-              {vibeCodingProjects.map((proj) => {
+              {vibeCodingProjects.map((proj, idx) => {
                 const Icon = proj.icon;
                 return (
                   <div
                     key={proj.id}
-                    className={`group bg-card border rounded-2xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all ${
-                      proj.highlight ? 'border-violet-300 ring-1 ring-violet-200' : 'border-border'
-                    }`}
+                    className="group bg-card border rounded-2xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all border-border"
                   >
-                    <div className="relative h-40 overflow-hidden">
+                    <div className="h-40 overflow-hidden">
                       <ImageWithFallback
-                        src={proj.image}
+                        src={projectImages[idx]}
                         alt={proj.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                      <div
-                        className={`absolute top-3 left-3 w-8 h-8 bg-gradient-to-br ${proj.color} rounded-lg flex items-center justify-center shadow`}
-                      >
-                        <Icon className="w-4 h-4 text-white" />
-                      </div>
-                      {proj.highlight && (
-                        <span className="absolute top-3 right-3 px-2 py-0.5 bg-violet-500 text-white text-xs rounded-full">
-                          ✨ 本网站
-                        </span>
-                      )}
                     </div>
 
                     <div className="p-5">
@@ -192,7 +173,7 @@ export function LearningSection() {
                       </div>
 
                       <a
-                        href={proj.link}
+                        href="#"
                         className="inline-flex items-center gap-1.5 text-sm text-violet-500 hover:text-violet-700 transition-colors"
                       >
                         查看作品
@@ -297,7 +278,7 @@ export function LearningSection() {
             <div>
               <h4 className="font-semibold mb-4">高赞笔记回顾</h4>
               <div className="space-y-4">
-                {xhsPosts.map((post) => (
+                {xhsPosts.map((post, idx) => (
                   <div
                     key={post.id}
                     className="bg-card border border-border rounded-2xl overflow-hidden hover:shadow-md transition-shadow"
@@ -305,7 +286,7 @@ export function LearningSection() {
                     <div className="flex">
                       <div className="w-32 h-32 shrink-0">
                         <ImageWithFallback
-                          src={post.image}
+                          src={`https://picsum.photos/seed/xhs${post.id}/200/200`}
                           alt={post.title}
                           className="w-full h-full object-cover"
                         />

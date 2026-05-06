@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MapPin, Briefcase, Download, Mail, Phone, Github, Sparkles, TrendingUp, Send } from 'lucide-react';
+import { MapPin, Briefcase, Download, Mail, Sparkles, TrendingUp, Send } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 
 interface MatchResult {
@@ -161,14 +161,6 @@ export function HeroSection() {
               <a href="mailto:775328380@qq.com" className="flex items-center gap-1.5 px-3 py-1.5 bg-accent/60 rounded-full text-sm hover:bg-accent transition-colors">
                 <Mail className="w-4 h-4 text-violet-500" />
                 775328380@qq.com
-              </a>
-              <a href="tel:+8619121228193" className="flex items-center gap-1.5 px-3 py-1.5 bg-accent/60 rounded-full text-sm hover:bg-accent transition-colors">
-                <Phone className="w-4 h-4 text-pink-500" />
-                +86 19121228193
-              </a>
-              <a href="https://github.com/harveyogoo" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 bg-accent/60 rounded-full text-sm hover:bg-accent transition-colors">
-                <Github className="w-4 h-4 text-blue-500" />
-                harveyogoo
               </a>
               <a href="/邱绮婷-华东师范大学-硕士-profile.pdf" download className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-violet-600 to-pink-500 text-white rounded-full text-sm hover:opacity-90 transition-opacity">
                 <Download className="w-4 h-4" />
